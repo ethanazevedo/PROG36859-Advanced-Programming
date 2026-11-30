@@ -68,3 +68,62 @@ exercise_1()
 #   - serialize(dumps/dump) all data to strings and files 
 #   - deserialize(loads/load) all data back from the strings and file
 
+import json
+from dataclasses import dataclass
+
+@dataclass
+class Game:
+  name: str
+  year: int
+  rate: float
+
+def exercise_2():
+  # 1. Create data of basic Python types
+  basic_data = {
+    'is_active': True,                  # bool
+    'count': 42,                        # int
+    'score': 98.5,                      # float
+    'message': 'Hello JSON',            # str
+    'tags': ['python', 'stream', 'io'], # list
+    'meta': {'version': 1, 'env': 'dev'}# dict
+  }
+
+  # 2. Create objects from Game(name, year, rate)
+  games = [
+    Game('Elden Ring', 2022, 9.6),
+    Game('Portal 2', 2011, 9.5),
+    Game('Hades', 2020, 9.3)
+  ]
+
+  # Combine everything into one structure (convert Game objects to dicts via vars())
+  payload = {
+    'basic_data': basic_data,
+    'games': [vars(g) for g in games]
+  }
+
+  # 3. Serialize to string (dumps) and file (dump)
+  json_str = json.dumps(payload, indent=2)
+  print('Serialized String:\n', json_str)
+
+  with open('games_data.json', 'w') as file:
+    json.dump(payload, file, indent=2)
+
+  # 4a. Deserialize back from string (loads)
+  from_str = json.loads(json_str)
+  games_from_str = [
+    Game(g['name'], g['year'], g['rate']) for g in from_str['games']
+  ]
+  print('\nDeserialized from string:', from_str['basic_data'])
+  print('Games from string:', games_from_str)
+
+  # 4b. Deserialize back from file (load)
+  with open('games_data.json', 'r') as file:
+    from_file = json.load(file)
+    
+  games_from_file = [
+    Game(g['name'], g['year'], g['rate']) for g in from_file['games']
+  ]
+  print('\nDeserialized from file:', from_file['basic_data'])
+  print('Games from file:', games_from_file)
+
+exercise_2()
