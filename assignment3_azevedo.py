@@ -15,6 +15,21 @@ Insert your code to 'TODO'. Do not modify any provided code.
 
 class Student:
     # TODO: write this class
+    def __init__(self, sid, name, *marks, **contacts):
+        self.sid = sid
+        self.name = name
+        self.marks = []
+        for m in marks:
+            self.marks.append(m)
+        self.contacts = contacts
+
+    def average_mark(self):
+        if not self.marks:
+            return 0.0
+        return sum(self.marks) / len(self.marks)
+
+    def get_contact(self, contact_type):
+        return self.contacts.get(contact_type, f"No contact info for {contact_type}")
     
 
 def test_student():
@@ -82,7 +97,13 @@ class SuperHero:
     def __init__(self, name, strength = 1, speed = 1):
         self.name = name
         self.strength = strength
-        self.speed = speed 
+        self.speed = speed
+
+    def __repr__(self):
+        pass
+
+    def __lt__(self, other):
+        pass
     
 
 import json
