@@ -61,6 +61,12 @@ TODO#1: Write a SuperHero class that has three instance attributes: name,
 strength(0-10, 1 by default), and speed(0-10, 1 by default).
 Also define the __repr__() method and __lt__() method in the class. 
 The lt method is defined to compare two superheros based on their strength + speed. 
+'''
+
+
+
+
+'''
 
 TODO#2: Given the json_data string below, load the json_data string using json.loads(). 
 Use the loaded data to create a list of SuperHero objects, assign it to superheroes.
