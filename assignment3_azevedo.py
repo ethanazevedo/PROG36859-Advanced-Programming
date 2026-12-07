@@ -2,7 +2,7 @@
 # Class: PROG36859
 # Assignment: Assignment #3
 # Date: December 7th, 2026
-# Program: assignment3_azevedo.py
+# Program: assignment3_azevedo.py 
 
 '''
 Assignment 3.1 - Write a Student class in a way that, when using the tester function 
