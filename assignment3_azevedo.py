@@ -35,6 +35,8 @@ class Student:
     
 
 def test_student():
+    print('\n==== Part 1 ====') #separate the parts 
+
     s1 = Student(123, "Alex")
     print(s1.sid, s1.name, s1.marks, s1.contacts, sep=", ")
     
@@ -123,6 +125,8 @@ json_data = '''
 '''
 
 def test_superhero():
+    print('\n==== Part 2 ====') #separate the parts 
+
     dumb = SuperHero("Dumb") # default strength and speed are 1
     print('Dumb:', dumb.name, dumb.strength, dumb.speed)
     
@@ -137,6 +141,7 @@ def test_superhero():
     superheroes_copy = superheroes.copy()
     
     # TODO#3: sort the list by name, strength, speed, and natural order, print the results
+    print('\n')
     print("Sort by name:", sorted(superheroes, key=lambda h: h.name))
     print("Sort by strength:", sorted(superheroes, key=lambda h: h.strength))
     print("Sort by speed:", sorted(superheroes, key=lambda h: h.speed))
@@ -148,6 +153,7 @@ def test_superhero():
     # TODO#4: Create a new list with each superhero's name capitalized, strength doubled, 
     #       and speed tripled. Print the results. Complete this task twice: once using map() 
     #       and once using a list comprehension.
+    print('\n')
     boosted_map = list(map(lambda h: SuperHero(h.name.upper(), h.strength * 2, 
                                                h.speed * 3), superheroes))
     print("Using map:", boosted_map)
@@ -160,6 +166,7 @@ def test_superhero():
     #         Double the strength of each superhero in the new list.
     #         Keep the name and speed unchanged. Print the results. Complete this task twice:
     #         once using map() and filter(), and once using a list comprehension.
+    print('\n')
     fast_map_filter = list(map(
         lambda h: SuperHero(h.name, h.strength * 2, h.speed),
         filter(lambda h: h.speed >= 7, superheroes)
